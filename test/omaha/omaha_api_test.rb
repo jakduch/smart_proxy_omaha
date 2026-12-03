@@ -90,8 +90,12 @@ require 'smart_proxy_omaha/omaha_api'
 class OmahaApiTest < Test::Unit::TestCase
   include Rack::Test::Methods
 
+  class FixtureApi < Proxy::Omaha::Api
+    set :host_authorization, :permitted_hosts => ['example.org']
+  end
+
   def app
-    Proxy::Omaha::Api.new
+    FixtureApi.new
   end
 
   def setup
